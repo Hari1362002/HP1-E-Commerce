@@ -1,0 +1,14 @@
+{
+  "name": "BrightPath Academy (portfolio demo)",
+  "short_name": "BrightPath",
+  "description": "A fictional Coimbatore coaching centre, built as a front-end portfolio demo.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f9fd",
+  "theme_color": "#f7f9fd",
+  "lang": "en-IN",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

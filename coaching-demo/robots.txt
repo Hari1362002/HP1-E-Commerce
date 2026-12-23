@@ -1,0 +1,6 @@
+# Portfolio demo — not a real business, and not meant to be indexed.
+# Every page also carries <meta name="robots" content="noindex">, which is
+# what actually does the work: a robots.txt in a subfolder is not read by
+# crawlers, only the one at the domain root is.
+User-agent: *
+Disallow: /

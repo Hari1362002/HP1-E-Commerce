@@ -1,0 +1,14 @@
+{
+  "name": "Aura Beauty Studio (portfolio demo)",
+  "short_name": "Aura Studio",
+  "description": "A fictional Coimbatore beauty studio, built as a front-end portfolio demo.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fdf8f6",
+  "theme_color": "#fdf8f6",
+  "lang": "en-IN",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Kovai Spice Table (portfolio demo)",
+  "short_name": "Spice Table",
+  "description": "A fictional Kongunadu restaurant, built as a front-end portfolio demo.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#140f0b",
+  "theme_color": "#140f0b",
+  "lang": "en-IN",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

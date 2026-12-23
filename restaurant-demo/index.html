@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Kovai Spice Table | Kongunadu Restaurant — Portfolio Demo</title>
+<meta name="description" content="A fictional Kongunadu restaurant built as a front-end portfolio demo: filterable menu with veg and non-veg tags, table booking, reviews and opening hours. Not a real business.">
+<meta name="author" content="Portfolio demo">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#140f0b">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kovai Spice Table (demo)">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="Kovai Spice Table | Kongunadu Restaurant — Portfolio Demo">
+<meta property="og:description" content="Demo restaurant site: filterable menu, table booking and reviews. All details are made up.">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Kovai Spice Table — portfolio demo">
+<meta name="twitter:description" content="Demo restaurant site: filterable menu, table booking and reviews. All details are made up.">
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="favicon.svg">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add("js")</script>
+
+<!-- Structured data. The business is fictional; isPartOf and
+     disambiguatingDescription say so inside the graph itself. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "name": "Kovai Spice Table",
+  "description": "A fictional Kongunadu restaurant used as a front-end portfolio demonstration.",
+  "disambiguatingDescription": "Portfolio demo site — not a real business. All names, prices, timings and numbers are made up.",
+  "slogan": "Kongunadu cooking, no shortcuts.",
+  "servesCuisine": ["Kongunadu", "South Indian", "Chettinad"],
+  "priceRange": "₹₹",
+  "currenciesAccepted": "INR",
+  "paymentAccepted": "Cash, UPI, Card",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "No. 00, Demo Street",
+    "addressLocality": "Coimbatore",
+    "addressRegion": "Tamil Nadu",
+    "postalCode": "641000",
+    "addressCountry": "IN"
+  },
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Wednesday","Thursday"], "opens": "11:30", "closes": "22:30" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday","Saturday","Sunday"], "opens": "11:30", "closes": "23:00" }
+  ],
+  "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.7", "reviewCount": "318" },
+  "hasMenu": {
+    "@type": "Menu",
+    "name": "Kovai Spice Table menu",
+    "hasMenuSection": [
+      { "@type": "MenuSection", "name": "Starters" },
+      { "@type": "MenuSection", "name": "Mains" },
+      { "@type": "MenuSection", "name": "Desserts" },
+      { "@type": "MenuSection", "name": "Drinks" }
+    ]
+  }
+}
+</script>
+</head>
+<body>
+
+<a class="skip btn btn--sm" href="#main">Skip to content</a>
+
+<!-- ================= header ================= -->
+<header class="head">
+  <div class="head__in">
+    <a class="brand" href="index.html">
+      <span class="brand__mark" aria-hidden="true">KS</span>
+      <span>Kovai Spice Table<small>Demo · Coimbatore</small></span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="Main">
+      <ul>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#kitchen">Our kitchen</a></li>
+        <li><a href="#book">Book a table</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#visit">Visit</a></li>
+      </ul>
+    </nav>
+
+    <div class="head__cta">
+      <a class="btn btn--sm" href="#book">Book a table</a>
+      <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ================= hero ================= -->
+  <section class="hero">
+    <div class="wrap hero__in">
+      <div class="hero__copy">
+        <span class="hero__tag"><b>Demo</b> A portfolio sample, not a real restaurant</span>
+        <h1 class="h1">
+          <span>Kongunadu cooking,</span>
+          <span class="mark">no shortcuts.</span>
+        </h1>
+        <p class="lead">
+          Stone-ground masalas, mutton on the bone, and a banana leaf meal that takes
+          three hours to get ready. Sixty covers, one kitchen, and a menu that changes
+          with whatever the Thondamuthur market had that morning.
+        </p>
+        <div class="hero__btns">
+          <a class="btn" href="#book">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 11h18" stroke-linecap="round"/></svg>
+            Book a table
+          </a>
+          <button class="btn btn--wa" type="button" data-demo="Demo form: nothing is sent — on a real site this would open WhatsApp with your order.">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.6-.1a12 12 0 0 1-5.7-5c-.4-.7-.9-1.6-.9-2.5s.5-1.4.7-1.6a.8.8 0 0 1 .6-.3h.4c.2 0 .4 0 .6.4l.8 1.9c0 .2 0 .4-.1.5l-.4.5c-.1.2-.3.3-.1.6a8.7 8.7 0 0 0 3.8 3.3c.3.1.5.1.6-.1l.7-.8c.2-.2.3-.2.6-.1l1.8.9c.3.1.4.2.5.3v.9Z"/></svg>
+            Order on WhatsApp
+          </button>
+        </div>
+      </div>
+
+      <div class="hero__media">
+        <!-- A banana-leaf meal, drawn rather than photographed: the brief
+             rules out external images, so every picture here is SVG. -->
+        <div class="hero__art">
+          <svg viewBox="0 0 400 340" role="img" aria-label="Illustration of a banana leaf meal with rice, four small bowls of curry and a sweet">
+            <defs>
+              <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#3f7a35"/>
+                <stop offset="1" stop-color="#20491c"/>
+              </linearGradient>
+              <radialGradient id="rice" cx="50%" cy="40%">
+                <stop offset="0" stop-color="#fffdf6"/>
+                <stop offset="1" stop-color="#e5dcc6"/>
+              </radialGradient>
+            </defs>
+            <rect width="400" height="340" fill="none"/>
+            <!-- leaf -->
+            <rect x="34" y="52" width="332" height="238" rx="20" fill="url(#leaf)"/>
+            <path d="M200 56v230" stroke="#2c5a26" stroke-width="3"/>
+            <g stroke="#2c5a26" stroke-width="1.6" opacity=".8">
+              <path d="M200 86 96 70M200 126 96 108M200 166 96 148M200 206 96 188M200 246 96 228"/>
+              <path d="M200 86l104-16M200 126l104-18M200 166l104-18M200 206l104-18M200 246l104-18"/>
+            </g>
+            <!-- rice mound -->
+            <ellipse cx="200" cy="214" rx="78" ry="44" fill="url(#rice)"/>
+            <ellipse cx="200" cy="208" rx="54" ry="28" fill="#fffdf7" opacity=".85"/>
+            <!-- curry bowls -->
+            <g>
+              <circle cx="92" cy="106" r="26" fill="#2a211a" stroke="#f0a93c" stroke-width="2"/>
+              <circle cx="92" cy="106" r="19" fill="#b5342a"/>
+              <circle cx="160" cy="92" r="24" fill="#2a211a" stroke="#f0a93c" stroke-width="2"/>
+              <circle cx="160" cy="92" r="17" fill="#d8873b"/>
+              <circle cx="236" cy="92" r="24" fill="#2a211a" stroke="#f0a93c" stroke-width="2"/>
+              <circle cx="236" cy="92" r="17" fill="#3fa14a"/>
+              <circle cx="306" cy="106" r="26" fill="#2a211a" stroke="#f0a93c" stroke-width="2"/>
+              <circle cx="306" cy="106" r="19" fill="#e8c35a"/>
+            </g>
+            <!-- sweet + appalam -->
+            <circle cx="300" cy="238" r="22" fill="#f6e2b8"/>
+            <circle cx="300" cy="238" r="13" fill="#c98c3c"/>
+            <circle cx="100" cy="238" r="24" fill="#f3e3c4"/>
+            <g fill="#dcc79a"><circle cx="92" cy="232" r="2.4"/><circle cx="106" cy="240" r="2.4"/><circle cx="98" cy="246" r="2.4"/></g>
+            <!-- steam -->
+            <g stroke="#f0a93c" stroke-width="3" stroke-linecap="round" opacity=".55" fill="none">
+              <path d="M176 160c-8-12 8-18 0-30"/>
+              <path d="M200 154c-8-12 8-18 0-30"/>
+              <path d="M224 160c-8-12 8-18 0-30"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="hero__chips">
+          <div class="chip chip--amber"><b>4.7 ★</b><span>318 demo reviews</span></div>
+          <div class="chip"><b>60 covers</b><span>Two sittings a night</span></div>
+          <div class="chip"><b>₹260</b><span>Leaf meal, unlimited</span></div>
+          <div class="chip"><b>Tue</b><span>Weekly closing day</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ticker ================= -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker__row">
+      <span>Mutton biryani on Sundays</span><span>Stone-ground masala</span><span>Banana leaf meals</span><span>Filter coffee all day</span><span>Nethili fry</span><span>Jaggery payasam</span>
+      <span>Mutton biryani on Sundays</span><span>Stone-ground masala</span><span>Banana leaf meals</span><span>Filter coffee all day</span><span>Nethili fry</span><span>Jaggery payasam</span>
+    </div>
+  </div>
+
+  <!-- ================= stats ================= -->
+  <section class="sec sec--tight">
+    <div class="wrap">
+      <div class="stats reveal">
+        <div class="stat"><b data-count="17" data-suffix="">0</b><span>Dishes on the menu</span></div>
+        <div class="stat"><b data-count="22" data-suffix=" yrs">0</b><span>Same family kitchen</span></div>
+        <div class="stat"><b data-count="318">0</b><span>Reviews, all fictional</span></div>
+        <div class="stat"><b data-count="9" data-suffix=" am">0</b><span>Masala grinding starts</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= menu ================= -->
+  <section class="sec sec--alt sec--line" id="menu">
+    <div class="wrap">
+      <div class="sec__head reveal">
+        <div>
+          <span class="eyebrow">The menu</span>
+          <h2 class="h2">Everything we cook,<br>with the price on it</h2>
+        </div>
+        <p>Veg is marked green, non-veg maroon — the same squares you see on a packet. Prices include taxes. Nothing here is real, so do not plan dinner around it.</p>
+      </div>
+
+      <!-- The filter is an enhancement. Without JS it is hidden by CSS and
+           every dish below stays on the page. -->
+      <div class="filters" data-filters=".menu" role="group" aria-label="Filter the menu by category">
+        <button type="button" data-filter="all" class="is-active" aria-pressed="true">All</button>
+        <button type="button" data-filter="starters" aria-pressed="false">Starters</button>
+        <button type="button" data-filter="mains" aria-pressed="false">Mains</button>
+        <button type="button" data-filter="desserts" aria-pressed="false">Desserts</button>
+        <button type="button" data-filter="drinks" aria-pressed="false">Drinks</button>
+      </div>
+
+      <p class="form__note" style="margin:-18px 0 26px" data-tally aria-live="polite">17 dishes on the menu</p>
+
+      <div class="menu">
+
+        <!-- starters -->
+        <article class="dish reveal" data-cat="starters">
+          <span class="diet" aria-hidden="true"></span><span class="sr">Vegetarian.</span>
+          <div>
+            <h3>Kovai Chilli Paneer</h3>
+            <p>Thick-cut paneer tossed dry with onion petals, curry leaf and our own chilli paste.</p>
+            <div class="dish__badges"><span class="tag">Starters</span><span class="tag tag--hot">Spicy</span></div>
+          </div>
+          <span class="dish__price">₹220</span>
+        </article>
+
+        <article class="dish reveal" data-cat="starters" data-d="1">
+          <span class="diet diet--nonveg" aria-hidden="true"></span><span class="sr">Non-vegetarian.</span>
+          <div>
+            <h3>Nethili Fry</h3>
+            <p>Small anchovies rolled in rice flour and pepper, fried hard, served with raw onion.</p>
+            <div class="dish__badges"><span class="tag">Starters</span><span class="tag">Chef's pick</span></div>
+          </div>
+          <span class="dish__price">₹240</span>
+        </article>
+
+        <article class="dish reveal" data-cat="starters" data-d="2">
+          <span class="diet" aria-hidden="true"></span><span class="sr">Vegetarian.</span>
+          <div>
+            <h3>Beetroot Vadai</h3>
+            <p>Channa dal and beetroot, coarse-ground so it stays crisp at the edge and soft inside.</p>
+            <div class="dish__badges"><span class="tag">Starters</span></div>
+          </div>
+          <span class="dish__price">₹140</span>
+        </article>
+
+        <article class="dish reveal" data-cat="starters" data-d="3">
+          <span class="diet diet--nonveg" aria-hidden="true"></span><span class="sr">Non-vegetarian.</span>
+          <div>
+            <h3>Chicken 65, Kongu style</h3>
+            <p>Marinated overnight in curd and ginger, finished with a fistful of fried curry leaves.</p>
+            <div class="dish__badges"><span class="tag">Starters</span><span class="tag tag--hot">Spicy</span></div>
+          </div>
+          <span class="dish__price">₹260</span>
+        </article>
+
+        <!-- mains -->
+        <article class="dish reveal" data-cat="mains">
+          <span class="diet diet--nonveg" aria-hidden="true"></span><span class="sr">Non-vegetarian.</span>
+          <div>
+            <h3>Kongu Mutton Biryani</h3>
+            <p>Seeraga samba rice, mutton on the bone, and no food colour anywhere near it.</p>
+            <div class="dish__badges"><span class="tag">Mains</span><span class="tag">Sunday only</span></div>
+          </div>
+          <span class="dish__price">₹380</span>
+        </article>
+
+        <article class="dish reveal" data-cat="mains" data-d="1">
+          <span class="diet" aria-hidden="true"></span><span class="sr">Vegetarian.</span>
+          <div>
+            <h3>Banana Leaf Meals</h3>
+            <p>Rice, four curries, poriyal, kootu, rasam, curd, appalam and a sweet. Unlimited refills.</p>
+            <div class="dish__badges"><span class="tag">Mains</span><span class="tag">Most ordered</span></div>
+          </div>
+          <span class="dish__price">₹260</span>
+        </article>
+
+        <article class="dish reveal" data-cat="mains" data-d="2">
+          <span class="diet diet--nonveg" aria-hidden="true"></span><span class="sr">Non-vegetarian.</span>
+          <div>
+            <h3>Nattu Kozhi Kuzhambu</h3>
+            <p>Country chicken simmered slow in a coconut and pepper gravy. Comes with idiyappam or rice.</p>
+            <div class="dish__badges"><span class="tag">Mains</span><span class="tag tag--hot">Spicy</span></div>
+          </div>
+          <span class="dish__price">₹340</span>
+        </article>
+
+        <article class="dish reveal" data-cat="mains" data-d="3">
+          <span class="diet diet--nonveg" aria-hidden="true"></span><span class="sr">Non-vegetarian.</span>
+          <div>
+            <h3>Meen Kuzhambu</h3>
+            <p>Seer fish in a tamarind and shallot gravy, cooked in a clay pot and rested a full day.</p>
+            <div class="dish__badges"><span class="tag">Mains</span></div>
+          </div>
+          <span class="dish__price">₹320</span>
+        </article>
+
+        <article class="dish reveal" data-cat="mains">
+          <span class="diet" aria-hidden="true"></span><span class="sr">Vegetarian.</span>
+          <div>
+            <h3>Mushroom Chettinad</h3>
+            <p>Button mushroom in a roasted spice masala, thick enough to eat with dosai or rice.</p>
+            <div class="dish__badges"><span class="tag">Mains</span></div>
+          </div>
+          <span class="dish__price">₹240</span>
+        </article>
+
+        <article class="dish reveal" data-cat="mains" data-d="1">
+          <span class="diet" aria-hidden="true"></span><span class="sr">Vegetarian.</span>
+          <div>
+            <h3>Arisi Paruppu Sadam</h3>
+            <p>The Kongu one-pot rice and dal, with sesame oil, garlic and a side of vathal.</p>
+            <div class="dish__badges"><span class="tag">Mains</span><span class="tag">Comfort</span></div>
+          </div>
+          <span class="dish__price">₹190</span>
+        </article>
+
+        <!-- desserts -->
+        <article class="dish reveal" data-cat="desserts">
+          <span class="diet" aria-hidden="true"></span><span class="sr">Vegetarian.</span>
+          <div>
+            <h3>Jaggery Payasam</h3>
+            <p>Paasi paruppu, nattu sakkarai and coconut milk, finished with ghee-fried cashew.</p>
+            <div class="dish__badges"><span class="tag">Desserts</span></div>
+          </div>
+          <span class="dish__price">₹120</span>
+        </article>
+
+        <article class="dish reveal" data-cat="desserts" data-d="1">
+          <span class="diet" aria-hidden="true"></span><span class="sr">Vegetarian.</span>
+          <div>
+            <h3>Elaneer Pudding</h3>
+            <p>Tender coconut set cold in its own water. Made in the morning, gone by nine.</p>
+            <div class="dish__badges"><span class="tag">Desserts</span><span class="tag">Limited</span></div>
+          </div>
+          <span class="dish__price">₹150</span>
+        </article>
+
+        <article class="dish reveal" data-cat="desserts" data-d="2">
+          <span class="diet" aria-hidden="true"></span><span class="sr">Vegetarian.</span>
+          <div>
+            <h3>Thengai Burfi</h3>
+            <p>Three pieces, cut thick. Coconut, sugar and nothing else worth mentioning.</p>
+            <div class="dish__badges"><span class="tag">Desserts</span></div>
+          </div>
+          <span class="dish__price">₹90</span>
+        </article>
+
+        <!-- drinks -->
+        <article class="dish reveal" data-cat="drinks">
+          <span class="diet" aria-hidden="true"></span><span class="sr">Vegetarian.</span>
+          <div>
+            <h3>Filter Coffee</h3>
+            <p>Decoction set twice a day, 70:30 beans, and the tumbler comes properly hot.</p>
+            <div class="dish__badges"><span class="tag">Drinks</span><span class="tag">All day</span></div>
+          </div>
+          <span class="dish__price">₹50</span>
+        </article>
+
+        <article class="dish reveal" data-cat="drinks" data-d="1">
+          <span class="diet" aria-hidden="true"></span><span class="sr">Vegetarian.</span>
+          <div>
+            <h3>Nannari Sarbath</h3>
+            <p>Sarsaparilla root syrup with lime and basil seed. The thing to order in April.</p>
+            <div class="dish__badges"><span class="tag">Drinks</span></div>
+          </div>
+          <span class="dish__price">₹70</span>
+        </article>
+
+        <article class="dish reveal" data-cat="drinks" data-d="2">
+          <span class="diet" aria-hidden="true"></span><span class="sr">Vegetarian.</span>
+          <div>
+            <h3>Panakam</h3>
+            <p>Jaggery, dry ginger and cardamom in cold water. Served in a steel tumbler.</p>
+            <div class="dish__badges"><span class="tag">Drinks</span></div>
+          </div>
+          <span class="dish__price">₹60</span>
+        </article>
+
+        <article class="dish reveal" data-cat="drinks" data-d="3">
+          <span class="diet" aria-hidden="true"></span><span class="sr">Vegetarian.</span>
+          <div>
+            <h3>Spiced Buttermilk</h3>
+            <p>Curd churned thin with ginger, green chilli and curry leaf. Free with every leaf meal.</p>
+            <div class="dish__badges"><span class="tag">Drinks</span></div>
+          </div>
+          <span class="dish__price">₹45</span>
+        </article>
+
+      </div>
+
+      <p class="empty" data-empty hidden>No dishes in that category.</p>
+    </div>
+  </section>
+
+  <!-- ================= kitchen ================= -->
+  <section class="sec" id="kitchen">
+    <div class="wrap split">
+      <div class="split__art reveal">
+        <svg viewBox="0 0 400 320" role="img" aria-label="Illustration of a stone grinder, a clay pot on a flame and a bunch of curry leaves">
+          <rect width="400" height="320" fill="none"/>
+          <!-- grinder -->
+          <ellipse cx="112" cy="232" rx="72" ry="26" fill="#2a221a"/>
+          <rect x="40" y="168" width="144" height="66" rx="16" fill="#3a3027"/>
+          <ellipse cx="112" cy="168" rx="72" ry="26" fill="#4a3e32"/>
+          <ellipse cx="112" cy="166" rx="48" ry="16" fill="#241d16"/>
+          <rect x="104" y="96" width="16" height="72" rx="8" fill="#f0a93c"/>
+          <circle cx="112" cy="92" r="20" fill="#d8512b"/>
+          <!-- clay pot -->
+          <path d="M248 150h104c8 0 10 10 8 22-6 36-22 58-60 58s-54-22-60-58c-2-12 0-22 8-22Z" fill="#8a4a2a"/>
+          <ellipse cx="300" cy="150" rx="52" ry="14" fill="#a9603a"/>
+          <ellipse cx="300" cy="150" rx="36" ry="9" fill="#2f1b11"/>
+          <!-- flame -->
+          <path d="M300 258c-16-10-24-22-20-36 10 10 14 4 14-8 14 10 24 24 20 38-2 8-8 10-14 6Z" fill="#f0a93c"/>
+          <path d="M300 254c-8-6-12-12-10-20 6 6 8 2 8-4 8 6 12 14 10 22-1 4-5 5-8 2Z" fill="#ffd27a"/>
+          <!-- curry leaves -->
+          <g stroke="#3fa14a" stroke-width="3" fill="none"><path d="M44 96c40-8 72 4 92 32"/></g>
+          <g fill="#3fa14a">
+            <ellipse cx="54" cy="88" rx="13" ry="7" transform="rotate(-24 54 88)"/>
+            <ellipse cx="84" cy="90" rx="13" ry="7" transform="rotate(-12 84 90)"/>
+            <ellipse cx="112" cy="102" rx="13" ry="7" transform="rotate(10 112 102)"/>
+            <ellipse cx="136" cy="118" rx="13" ry="7" transform="rotate(26 136 118)"/>
+          </g>
+          <!-- steam -->
+          <g stroke="#f0a93c" stroke-width="3" stroke-linecap="round" opacity=".5" fill="none">
+            <path d="M282 128c-8-12 8-18 0-30"/>
+            <path d="M306 122c-8-12 8-18 0-30"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="reveal" data-d="1">
+        <span class="eyebrow">Our kitchen</span>
+        <h2 class="h2">Ground on stone,<br>cooked to order</h2>
+        <p>
+          The masala for every gravy is ground on an <i>aattukal</i> at nine in the morning,
+          and whatever is left at closing goes home with the staff. Nothing is kept for
+          tomorrow — which is also why we run out of the elaneer pudding most nights.
+        </p>
+        <p>
+          The kitchen seats sixty across two sittings. Book the second one if you like
+          eating slowly; nobody will come and ask you to move.
+        </p>
+        <ul class="ticks">
+          <li><b>Stone-ground masala daily.</b> No packet powders, no paste from a tin.</li>
+          <li><b>Cold-pressed sesame oil</b> for every tempering, groundnut for frying.</li>
+          <li><b>Veg and non-veg cooked separately</b> — separate pans, separate counter.</li>
+          <li><b>Tuesday is the closing day.</b> That is when the grinder gets dressed.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= booking ================= -->
+  <section class="sec sec--alt sec--line" id="book">
+    <div class="wrap">
+      <div class="sec__head reveal">
+        <div>
+          <span class="eyebrow">Reserve</span>
+          <h2 class="h2">Hold a table</h2>
+        </div>
+        <p>Two sittings a night: 7:00 pm and 9:00 pm. On a real site this would reach the front desk — here it reaches nowhere at all.</p>
+      </div>
+
+      <div class="book">
+        <form class="form reveal" data-form novalidate>
+          <div class="form__grid">
+            <div class="field">
+              <label for="b-name">Your name</label>
+              <input id="b-name" name="name" type="text" autocomplete="name" placeholder="Name on the booking" required>
+            </div>
+            <div class="field">
+              <label for="b-phone">Phone</label>
+              <input id="b-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" pattern="[0-9 +\-]{6,16}" placeholder="Any number — it is not stored" required>
+            </div>
+            <div class="field">
+              <label for="b-date">Date</label>
+              <input id="b-date" name="date" type="date" required>
+            </div>
+            <div class="field">
+              <label for="b-guests">Guests</label>
+              <select id="b-guests" name="guests" required>
+                <option value="2" selected>2 guests</option>
+                <option value="3">3 guests</option>
+                <option value="4">4 guests</option>
+                <option value="6">6 guests</option>
+                <option value="8">8 guests</option>
+                <option value="10+">10 or more</option>
+              </select>
+            </div>
+            <div class="field field--full">
+              <label for="b-note">Anything we should know</label>
+              <textarea id="b-note" name="note" placeholder="Birthday, a wheelchair at the table, no coconut — tell us here."></textarea>
+            </div>
+            <div class="field field--full">
+              <button class="btn btn--wide" type="submit">Request the table</button>
+            </div>
+          </div>
+
+          <!-- Announced as well as shown: the notice is the whole point. -->
+          <p class="form__ok" role="status" aria-live="polite"></p>
+          <p class="form__note">
+            Demo form — it has no <code>action</code>, no network call and no storage.
+            Whatever you type stays in the browser tab and disappears on submit.
+          </p>
+        </form>
+
+        <div class="info reveal" data-d="1">
+          <div class="info__row">
+            <span class="info__ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11Z" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.6"/></svg>
+            </span>
+            <div>
+              <b>Where</b>
+              <p>No. 00, Demo Street, Coimbatore 641000. A made-up address for a made-up restaurant.</p>
+            </div>
+          </div>
+
+          <div class="info__row">
+            <span class="info__ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round"/></svg>
+            </span>
+            <div>
+              <b>Sittings</b>
+              <p>7:00 pm and 9:00 pm, Wednesday to Monday. Walk-ins get whatever is free.</p>
+            </div>
+          </div>
+
+          <div class="info__row">
+            <span class="info__ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.4 1.8.6 2.8.8a2 2 0 0 1 1.7 2Z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <div>
+              <b>Phone</b>
+              <p>No number on a demo site — a real one would dial the front desk from here.</p>
+              <p style="margin-top:10px"><button class="btn btn--sm btn--ghost" type="button" data-demo="Demo form: nothing is sent — a real site would dial the restaurant from here.">Call the desk</button></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= reviews ================= -->
+  <section class="sec" id="reviews">
+    <div class="wrap">
+      <div class="sec__head sec__head--mid reveal">
+        <div>
+          <span class="eyebrow eyebrow--mid">Reviews</span>
+          <h2 class="h2">What the regulars say</h2>
+        </div>
+        <p>Invented people, invented praise. Written to show how a review block sits on the page.</p>
+      </div>
+
+      <div class="quotes">
+        <article class="quote reveal">
+          <div class="quote__stars" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7 .9-5 4.9 1.2 7L12 18l-6.2 3.4L7 14.4l-5-4.9 7-.9L12 2Z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7 .9-5 4.9 1.2 7L12 18l-6.2 3.4L7 14.4l-5-4.9 7-.9L12 2Z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7 .9-5 4.9 1.2 7L12 18l-6.2 3.4L7 14.4l-5-4.9 7-.9L12 2Z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7 .9-5 4.9 1.2 7L12 18l-6.2 3.4L7 14.4l-5-4.9 7-.9L12 2Z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7 .9-5 4.9 1.2 7L12 18l-6.2 3.4L7 14.4l-5-4.9 7-.9L12 2Z"/></svg>
+          </div>
+          <p>Came for the biryani and stayed for the payasam. The leaf meal is better value than anything on Avinashi Road, and they actually refill the rasam.</p>
+          <div class="quote__who">
+            <span class="avatar" aria-hidden="true">MR</span>
+            <div><b>Meena R.</b><span>Fictional regular · 3 weeks ago</span></div>
+          </div>
+        </article>
+
+        <article class="quote reveal" data-d="1">
+          <div class="quote__stars" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7 .9-5 4.9 1.2 7L12 18l-6.2 3.4L7 14.4l-5-4.9 7-.9L12 2Z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7 .9-5 4.9 1.2 7L12 18l-6.2 3.4L7 14.4l-5-4.9 7-.9L12 2Z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7 .9-5 4.9 1.2 7L12 18l-6.2 3.4L7 14.4l-5-4.9 7-.9L12 2Z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7 .9-5 4.9 1.2 7L12 18l-6.2 3.4L7 14.4l-5-4.9 7-.9L12 2Z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7 .9-5 4.9 1.2 7L12 18l-6.2 3.4L7 14.4l-5-4.9 7-.9L12 2Z"/></svg>
+          </div>
+          <p>The nethili fry is exactly how my grandmother made it — crisp to the bone, no batter hiding the fish. Booked the nine o'clock sitting and nobody rushed us out.</p>
+          <div class="quote__who">
+            <span class="avatar" aria-hidden="true">AS</span>
+            <div><b>Arun S.</b><span>Fictional regular · last month</span></div>
+          </div>
+        </article>
+
+        <article class="quote reveal" data-d="2">
+          <div class="quote__stars" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7 .9-5 4.9 1.2 7L12 18l-6.2 3.4L7 14.4l-5-4.9 7-.9L12 2Z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7 .9-5 4.9 1.2 7L12 18l-6.2 3.4L7 14.4l-5-4.9 7-.9L12 2Z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7 .9-5 4.9 1.2 7L12 18l-6.2 3.4L7 14.4l-5-4.9 7-.9L12 2Z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7 .9-5 4.9 1.2 7L12 18l-6.2 3.4L7 14.4l-5-4.9 7-.9L12 2Z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" opacity=".35"><path d="m12 2 3 6.6 7 .9-5 4.9 1.2 7L12 18l-6.2 3.4L7 14.4l-5-4.9 7-.9L12 2Z"/></svg>
+          </div>
+          <p>Four of us, two vegetarians, no arguments. The mushroom chettinad holds up against the mutton. Only complaint: the elaneer pudding was finished by 8:30.</p>
+          <div class="quote__who">
+            <span class="avatar" aria-hidden="true">KP</span>
+            <div><b>Kavya P.</b><span>Fictional regular · 2 months ago</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= visit ================= -->
+  <section class="sec sec--alt sec--line" id="visit">
+    <div class="wrap split">
+      <div class="reveal">
+        <span class="eyebrow">Hours</span>
+        <h2 class="h2">When the<br>kitchen is open</h2>
+        <p style="margin-bottom:28px">Lunch service stops at half past three sharp, because the evening masala has to go on the stone. Tuesday the whole place is shut.</p>
+        <ul class="hours">
+          <li><span>Monday</span><b>11:30 am – 3:30 pm · 6:30 – 10:30 pm</b></li>
+          <li class="is-shut"><span>Tuesday</span><b>Closed all day</b></li>
+          <li><span>Wednesday</span><b>11:30 am – 3:30 pm · 6:30 – 10:30 pm</b></li>
+          <li><span>Thursday</span><b>11:30 am – 3:30 pm · 6:30 – 10:30 pm</b></li>
+          <li><span>Friday</span><b>11:30 am – 3:30 pm · 6:30 – 11:00 pm</b></li>
+          <li><span>Saturday</span><b>11:30 am – 11:00 pm</b></li>
+          <li><span>Sunday</span><b>11:30 am – 11:00 pm · biryani from noon</b></li>
+        </ul>
+      </div>
+
+      <div class="split__art reveal" data-d="1">
+        <svg viewBox="0 0 400 320" role="img" aria-label="Simple map illustration showing a pin on Demo Street">
+          <rect width="400" height="320" fill="#1b1510"/>
+          <g stroke="#2e251c" stroke-width="2">
+            <path d="M0 70h400M0 150h400M0 230h400M70 0v320M170 0v320M280 0v320"/>
+          </g>
+          <path d="M0 150h400" stroke="#3a2e22" stroke-width="16"/>
+          <path d="M170 0v320" stroke="#3a2e22" stroke-width="12"/>
+          <rect x="188" y="100" width="74" height="40" rx="6" fill="#2a221a" stroke="#f0a93c" stroke-width="2"/>
+          <text x="225" y="125" fill="#ffc469" font-family="system-ui,sans-serif" font-size="13" font-weight="700" text-anchor="middle">Demo St</text>
+          <path d="M200 232c0 0 22-19 22-33a22 22 0 1 0-44 0c0 14 22 33 22 33Z" fill="#d8512b"/>
+          <circle cx="200" cy="198" r="8" fill="#140f0b"/>
+          <text x="200" y="272" fill="#b0a79c" font-family="system-ui,sans-serif" font-size="13" text-anchor="middle">Illustration only — no real location</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CTA band ================= -->
+  <section class="band">
+    <div class="wrap band__in">
+      <span class="eyebrow eyebrow--mid">Nine o'clock sitting</span>
+      <h2>Come hungry,<br>leave slowly</h2>
+      <p>Pick a date, pick a sitting, and the table is yours for the evening. On this demo the button just tells you nothing was sent.</p>
+      <div class="hero__btns">
+        <a class="btn" href="#book">Book a table</a>
+        <a class="btn btn--ghost" href="#menu">Read the menu</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= footer ================= -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__top">
+      <div>
+        <a class="brand" href="index.html">
+          <span class="brand__mark" aria-hidden="true">KS</span>
+          <span>Kovai Spice Table<small>Demo · Coimbatore</small></span>
+        </a>
+        <p>A fictional Kongunadu kitchen, built to show how a restaurant site can hold a menu, a booking form and a set of hours without a single photograph.</p>
+        <div class="socials">
+          <a href="#visit" aria-label="Instagram — demo link, goes nowhere"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="#visit" aria-label="Facebook — demo link, goes nowhere"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-8h2.7l.4-3h-3.1V8.2c0-.9.3-1.5 1.5-1.5h1.7V4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V10H7v3h3v8h3.5Z"/></svg></a>
+          <a href="#book" aria-label="WhatsApp — demo link, goes nowhere"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.6-.1a12 12 0 0 1-5.7-5c-.4-.7-.9-1.6-.9-2.5s.5-1.4.7-1.6a.8.8 0 0 1 .6-.3h.4c.2 0 .4 0 .6.4l.8 1.9c0 .2 0 .4-.1.5l-.4.5c-.1.2-.3.3-.1.6a8.7 8.7 0 0 0 3.8 3.3c.3.1.5.1.6-.1l.7-.8c.2-.2.3-.2.6-.1l1.8.9c.3.1.4.2.5.3v.9Z"/></svg></a>
+        </div>
+      </div>
+
+      <div>
+        <h3>The menu</h3>
+        <ul>
+          <li><a href="#menu">Starters</a></li>
+          <li><a href="#menu">Mains</a></li>
+          <li><a href="#menu">Desserts</a></li>
+          <li><a href="#menu">Drinks</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>This page</h3>
+        <ul>
+          <li><a href="#kitchen">Our kitchen</a></li>
+          <li><a href="#book">Book a table</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#visit">Hours &amp; directions</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Find us</h3>
+        <p style="margin-bottom:16px">
+          No. 00, Demo Street,<br>
+          Coimbatore, Tamil Nadu 641000<br>
+          hello@example.com
+        </p>
+        <ul class="hours">
+          <li><span>Mon, Wed, Thu</span><b>11:30 am – 10:30 pm</b></li>
+          <li><span>Fri – Sun</span><b>11:30 am – 11:00 pm</b></li>
+          <li class="is-shut"><span>Tuesday</span><b>Closed</b></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="foot__base">
+      <p>© <span data-year>2026</span> Kovai Spice Table — a portfolio demo.</p>
+      <ul>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#book">Book</a></li>
+        <li><a href="#main">Back to top</a></li>
+      </ul>
+    </div>
+
+    <p class="disclaimer">
+      A portfolio demo site — not a real business. All names, prices, timings and numbers are made up.
+    </p>
+    <div style="height:26px"></div>
+  </div>
+</footer>
+
+<a class="fab" href="#book">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 11h18" stroke-linecap="round"/></svg>
+  Book a table
+</a>
+
+<p class="notice" data-notice role="status" aria-live="polite"></p>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>
